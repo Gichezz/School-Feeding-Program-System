@@ -66,9 +66,13 @@ export function withoutVerdict(explanation) {
   return (explanation || '').replace(/^Needs review:\s*/, '');
 }
 
-/** A school's reasons as a list, each starting with a capital: "a; b" → ["A", "B"]. */
+/**
+ * A school's reasons as a list, each starting with a capital: "a; b" → ["A", "B"].
+ * A semicolon inside brackets belongs to a reason's figures ("(651 learners; 483 last term)"),
+ * so only semicolons outside brackets separate reasons.
+ */
 export function reasonList(explanation) {
-  return withoutVerdict(explanation).split(/;\s*/).map((r) => r.trim()).filter(Boolean)
+  return withoutVerdict(explanation).split(/;\s*(?![^()]*\))/).map((r) => r.trim()).filter(Boolean)
     .map((r) => r.charAt(0).toUpperCase() + r.slice(1));
 }
 
