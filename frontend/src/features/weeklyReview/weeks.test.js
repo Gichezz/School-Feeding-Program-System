@@ -116,4 +116,9 @@ describe('reasonList', () => {
       .toEqual(["Learners fed 161% above the school's usual number", 'Enrolment 35% up on last term']);
     expect(reasonList(undefined)).toEqual([]);
   });
+
+  it('keeps the figures in brackets with their reason', () => {
+    expect(reasonList("Needs review: enrolment 35% up on last term (651 learners; 483 last term); learners fed 25% above the school's usual number (543; usually about 433)"))
+      .toEqual(['Enrolment 35% up on last term (651 learners; 483 last term)', "Learners fed 25% above the school's usual number (543; usually about 433)"]);
+  });
 });
